@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Аренда спецтехники</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #eaf0ee; color: #172f2c; font: 16px/1.5 Arial, sans-serif; }
+    header { background: #183c36; color: white; padding: 2rem 1rem; }
+    .header-content, main { max-width: 960px; margin: auto; }
+    h1 { margin: 0; line-height: 1.15; }
+    h2 { margin-top: 0; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; padding: 0; margin-bottom: 0; list-style: none; }
+    nav a { color: #e4f29a; }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      grid-template-areas: "catalog rent" "request request";
+      gap: 1rem;
+      padding: 1rem;
+    }
+    section { padding: 1rem; background: white; border-radius: 8px; }
+    #catalog { grid-area: catalog; }
+    #rent { grid-area: rent; }
+    #request { grid-area: request; }
+    .cards, form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    article { padding: .8rem; border: 1px solid #c9d7d2; border-radius: 6px; }
+    article h3 { margin-top: 0; }
+    article p:last-child { margin-bottom: 0; font-weight: bold; }
+    ol { padding-left: 1.4rem; }
+    label { display: block; margin-bottom: .2rem; }
+    input, select { width: 100%; padding: .5rem; border: 1px solid #83988f; border-radius: 4px; font: inherit; }
+    button { justify-self: start; padding: .55rem .8rem; font: inherit; }
+    .icon { width: 1.35rem; height: 1.35rem; vertical-align: middle; margin-right: .25rem; }
+    @media (max-width: 640px) {
+      main { grid-template-columns: 1fr; grid-template-areas: "catalog" "rent" "request"; }
+      .cards, form { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>Аренда строительной спецтехники</h1>
+      <p>Техника для земляных работ и перевозки грузов.</p>
+      <nav aria-label="Разделы сайта">
+        <ul>
+          <li><a href="#catalog">Каталог</a></li>
+          <li><a href="#rent">Условия аренды</a></li>
+          <li><a href="#request">Заявка</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="catalog">
+      <h2><svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="currentColor"><path d="M2 5h12v10h2V8h3l3 4v5h-2a3 3 0 0 1-6 0H9a3 3 0 0 1-6 0H2zm4 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm11 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>Каталог техники</h2>
+      <div class="cards">
+        <article>
+          <h3>Экскаватор-погрузчик</h3>
+          <p>Для рытья траншей и погрузки грунта.</p>
+          <p>От 18 000 ₽ за смену</p>
+        </article>
+        <article>
+          <h3>Кран-манипулятор</h3>
+          <p>Для перевозки и разгрузки стройматериалов.</p>
+          <p>От 20 000 ₽ за смену</p>
+        </article>
+      </div>
+    </section>
+    <section id="rent">
+      <h2>Условия аренды</h2>
+      <ol>
+        <li>Выберите технику и дату.</li>
+        <li>Укажите адрес и срок аренды.</li>
+        <li>Уточните цену и время подачи.</li>
+      </ol>
+    </section>
+    <section id="request">
+      <h2>Заявка на аренду</h2>
+      <form>
+        <div><label for="name">Имя</label><input id="name" name="name" autocomplete="name"></div>
+        <div><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div>
+          <label for="equipment">Техника</label>
+          <select id="equipment" name="equipment">
+            <option value="">Выберите технику</option>
+            <option value="backhoe">Экскаватор-погрузчик</option>
+            <option value="crane">Кран-манипулятор</option>
+          </select>
+        </div>
+        <div><label for="date">Дата работ</label><input id="date" name="date" type="date"></div>
+        <button type="submit" disabled>Отправить заявку</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
