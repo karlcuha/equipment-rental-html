@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Аренда строительной спецтехники</title>
+  <title>Аренда спецтехники</title>
 </head>
 <body>
-  <!-- header содержит заголовок страницы и меню. -->
+  <!-- В header находятся название сайта и меню. -->
   <header>
     <h1>Аренда строительной спецтехники</h1>
-    <p>Техника для земляных, строительных и погрузочных работ.</p>
-    <!-- nav объединяет ссылки на основные разделы страницы. -->
-    <nav aria-label="Основное меню">
+    <p>Техника для земляных работ и перевозки грузов.</p>
+
+    <!-- В nav собраны ссылки на разделы страницы. -->
+    <nav>
       <ul>
         <li><a href="#catalog">Каталог</a></li>
         <li><a href="#rent">Условия аренды</a></li>
@@ -20,72 +21,67 @@
     </nav>
   </header>
 
-  <!-- main выделяет основное содержание страницы. -->
+  <!-- В main находится основное содержание страницы. -->
   <main>
-    <!-- section объединяет карточки каталога под общим заголовком. -->
+    <!-- Каждый section объединяет текст и элементы на одну тему. -->
     <section id="catalog">
       <h2>Каталог техники</h2>
 
-      <!-- article используется для самостоятельной карточки техники. -->
+      <!-- Каждая карточка в article понятна сама по себе. -->
       <article>
         <h3>Экскаватор-погрузчик</h3>
-        <p>Подходит для рытья траншей и погрузки грунта.</p>
-        <dl>
-          <dt>Глубина копания</dt>
-          <dd>До 5 м</dd>
-          <dt>Пример стоимости аренды</dt>
-          <dd>От 18 000 ₽ за смену</dd>
-        </dl>
+        <p>Копает траншеи глубиной до 5 м и грузит грунт.</p>
+        <p>Пример цены: от 18 000 ₽ за смену.</p>
       </article>
 
       <article>
         <h3>Кран-манипулятор</h3>
-        <p>Подходит для перевозки и разгрузки стройматериалов.</p>
-        <dl>
-          <dt>Грузоподъёмность бортовой платформы</dt>
-          <dd>До 10 т</dd>
-          <dt>Пример стоимости аренды</dt>
-          <dd>От 20 000 ₽ за смену</dd>
-        </dl>
+        <p>Перевозит и разгружает стройматериалы. Платформа вмещает до 10 т груза.</p>
+        <p>Пример цены: от 20 000 ₽ за смену.</p>
       </article>
     </section>
 
-    <!-- Отдельная section описывает порядок аренды. -->
     <section id="rent">
       <h2>Условия аренды</h2>
       <ol>
-        <li>Выберите технику и укажите дату работ.</li>
-        <li>Согласуйте адрес объекта и продолжительность аренды.</li>
-        <li>Уточните итоговую стоимость и время подачи техники.</li>
+        <li>Выберите технику и дату.</li>
+        <li>Укажите адрес и срок аренды.</li>
+        <li>Уточните цену и время подачи.</li>
       </ol>
     </section>
 
     <section id="request">
       <h2>Заявка на аренду</h2>
-      <p>Поля формы показаны для примера. Отправка появится после подключения сервера.</p>
-      <!-- form группирует поля заявки, а label связывает подпись с полем. -->
-      <form aria-label="Заявка на аренду">
-        <p><label for="name">Имя</label>
-          <input id="name" name="name" autocomplete="given-name" required></p>
-        <p><label for="phone">Телефон</label>
-          <input id="phone" name="phone" type="tel" autocomplete="tel" required></p>
-        <p><label for="equipment">Техника</label>
-          <select id="equipment" name="equipment" required>
+      <!-- form объединяет поля заявки. У каждого поля есть подпись label. -->
+      <form>
+        <p>
+          <label for="name">Имя</label>
+          <input id="name" name="name" type="text">
+        </p>
+        <p>
+          <label for="phone">Телефон</label>
+          <input id="phone" name="phone" type="tel">
+        </p>
+        <p>
+          <label for="equipment">Техника</label>
+          <select id="equipment" name="equipment">
             <option value="">Выберите технику</option>
             <option value="backhoe">Экскаватор-погрузчик</option>
             <option value="crane">Кран-манипулятор</option>
-          </select></p>
-        <p><label for="date">Дата работ</label>
-          <input id="date" name="date" type="date"></p>
+          </select>
+        </p>
+        <p>
+          <label for="date">Дата работ</label>
+          <input id="date" name="date" type="date">
+        </p>
         <button type="submit" disabled>Отправить заявку</button>
       </form>
     </section>
   </main>
 
-  <!-- footer содержит сведения о самой странице. -->
+  <!-- В footer указано, что это учебная работа. -->
   <footer>
-    <p>Учебный проект об аренде строительной спецтехники.</p>
+    <p>Учебная работа по HTML</p>
   </footer>
 </body>
 </html>
-
