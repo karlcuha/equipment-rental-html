@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Аренда спецтехники</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #17241f;
+      background: #edf0ea;
+      --green: #182b25;
+      --lime: #d7ed9f;
+      --line: #ced7ce;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.55; }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; }
+
+    body > header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, .75fr);
+      gap: 1.5rem 3rem;
+      align-items: center;
+      padding: 3rem max(1.25rem, calc((100% - 68rem) / 2));
+      background: var(--green);
+      color: white;
+    }
+
+    .intro h1 {
+      max-width: 13ch;
+      font-size: clamp(2.2rem, 5vw, 4.2rem);
+      letter-spacing: -.05em;
+      line-height: 1.05;
+    }
+
+    .intro p { color: #d9e3da; margin-top: 1rem; }
+    .machine { width: 100%; max-height: 18rem; }
+    nav { grid-column: 1 / -1; }
+    nav > ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav a {
+      display: block;
+      text-decoration: none;
+      padding: .5rem .85rem;
+      border: 1px solid #6c8377;
+      border-radius: .4rem;
+    }
+
+    nav a:hover { background: var(--lime); color: var(--green); }
+    :focus-visible { outline: 3px solid #6e8d34; outline-offset: 3px; }
+    nav a:focus-visible { outline-color: var(--lime); }
+
+    main { width: min(68rem, calc(100% - 2.5rem)); margin: 2rem auto 3rem; }
+    main > section { margin-block: 1.25rem; scroll-margin-top: 1rem; }
+    main > section:target { outline: 2px solid #6e8d34; outline-offset: 5px; }
+    h2 { font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.2; }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 2.5rem;
+      height: .25rem;
+      margin-top: .55rem;
+      background: #809d47;
+    }
+
+    #catalog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    #catalog > h2 { grid-column: 1 / -1; }
+    #catalog > article, #rent, #request {
+      padding: clamp(1rem, 3vw, 1.65rem);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+    }
+
+    #catalog > article:nth-of-type(even) { background: #f7faef; }
+    article > p { margin-top: .55rem; }
+    article > p:last-child { color: #315527; font-weight: 700; }
+    #rent ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding-left: 1.5rem; }
+    #rent li::marker { color: #426833; font-weight: 700; }
+    form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    form label { display: block; font-weight: 600; margin-bottom: .3rem; }
+    form :is(input, select) {
+      width: 100%;
+      min-width: 0;
+      min-height: 2.7rem;
+      padding: .45rem .65rem;
+      border: 1px solid #aebcaf;
+      border-radius: .35rem;
+      background: #fff;
+      font: inherit;
+    }
+
+    input[type="date"] { color: #315527; }
+    button[type="submit"] { justify-self: start; padding: .55rem .85rem; border-radius: .35rem; font: inherit; }
+    button:disabled { border: 1px solid #b6c1b6; background: #e5eae2; color: #45554a; }
+
+    @media (max-width: 42rem) {
+      body > header, #catalog, #rent ol, form { grid-template-columns: minmax(0, 1fr); }
+      body > header { padding-block: 2rem; }
+      .machine { max-width: 23rem; justify-self: center; }
+    }
+  </style>
+</head>
+<body>
+  <!-- В header находятся название сайта и меню. -->
+  <header>
+    <div class="intro">
+      <h1>Аренда строительной спецтехники</h1>
+      <p>Техника для земляных работ и перевозки грузов.</p>
+    </div>
+    <svg class="machine" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" role="img" aria-labelledby="machine-title">
+      <title id="machine-title">Силуэт гусеничного экскаватора</title>
+      <rect x="6" y="6" width="388" height="228" rx="18" fill="#253d32" stroke="#587262" stroke-width="2"/>
+      <g fill="none" stroke="#587262" stroke-width="1">
+        <path d="M28 52h344M28 98h344M28 144h344M28 190h344M64 28v184M124 28v184M184 28v184M244 28v184M304 28v184M364 28v184"/>
+      </g>
+      <g fill="#d7ed9f" stroke="#182b25" stroke-width="4" stroke-linejoin="round">
+        <path d="M113 144h108v32H90v-17z"/>
+        <path d="M144 145v-48h46l24 48z"/>
+        <path d="m155 106 29 0 13 29h-42z" fill="#527365"/>
+        <path d="m207 143 43-81 17 2 47 74-12 9-44-57-32 58z"/>
+        <path d="m299 142 17-8 12 27 23 5-6 19h-21l-18-15z"/>
+        <rect x="82" y="174" width="145" height="29" rx="14"/>
+      </g>
+      <path d="M100 188h108" stroke="#527365" stroke-width="5" stroke-linecap="round" stroke-dasharray="5 8"/>
+    </svg>
+
+
+    <!-- В nav собраны ссылки на разделы страницы. -->
+    <nav>
+      <ul>
+        <li><a href="#catalog">Каталог</a></li>
+        <li><a href="#rent">Условия аренды</a></li>
+        <li><a href="#request">Заявка</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- В main находится основное содержание страницы. -->
+  <main>
+    <!-- Каждый section объединяет текст и элементы на одну тему. -->
+    <section id="catalog">
+      <h2>Каталог техники</h2>
+
+      <!-- Каждая карточка в article понятна сама по себе. -->
+      <article>
+        <h3>Экскаватор-погрузчик</h3>
+        <p>Копает траншеи глубиной до 5 м и грузит грунт.</p>
+        <p>Пример цены: от 18 000 ₽ за смену.</p>
+      </article>
+
+      <article>
+        <h3>Кран-манипулятор</h3>
+        <p>Перевозит и разгружает стройматериалы. Платформа вмещает до 10 т груза.</p>
+        <p>Пример цены: от 20 000 ₽ за смену.</p>
+      </article>
+    </section>
+
+    <section id="rent">
+      <h2>Условия аренды</h2>
+      <ol>
+        <li>Выберите технику и дату.</li>
+        <li>Укажите адрес и срок аренды.</li>
+        <li>Уточните цену и время подачи.</li>
+      </ol>
+    </section>
+
+    <section id="request">
+      <h2>Заявка на аренду</h2>
+      <!-- form объединяет поля заявки. У каждого поля есть подпись label. -->
+      <form>
+        <p>
+          <label for="name">Имя</label>
+          <input id="name" name="name" type="text">
+        </p>
+        <p>
+          <label for="phone">Телефон</label>
+          <input id="phone" name="phone" type="tel">
+        </p>
+        <p>
+          <label for="equipment">Техника</label>
+          <select id="equipment" name="equipment">
+            <option value="">Выберите технику</option>
+            <option value="backhoe">Экскаватор-погрузчик</option>
+            <option value="crane">Кран-манипулятор</option>
+          </select>
+        </p>
+        <p>
+          <label for="date">Дата работ</label>
+          <input id="date" name="date" type="date">
+        </p>
+        <button type="submit" disabled>Отправить заявку</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
